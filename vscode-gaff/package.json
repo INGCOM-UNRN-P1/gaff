@@ -1,0 +1,26 @@
+{
+  "name": "gaff-linter",
+  "displayName": "Gaff — Linter de Estilo C (UNRN P1)",
+  "description": "Diagnósticos en vivo y acciones rápidas (QuickFix) de gaff para C/H.",
+  "version": "0.1.0",
+  "publisher": "ingcom-unrn-p1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:c"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gaff.autofix",
+        "title": "Gaff: Aplicar correcciones automáticas (gaff fix)"
+      }
+    ]
+  }
+}

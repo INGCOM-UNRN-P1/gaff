@@ -215,3 +215,24 @@ def test_qol_20_lsp_quickfix(tmp_path: Path):
     data = json.loads(res.stdout)
     assert isinstance(data, list)
     assert any(a["kind"] == "quickfix" for a in data)
+
+
+def test_export_rules_json_y_extension_vscode(tmp_path: Path):
+    res = runner.invoke(app, ["export-rules", "--json"])
+    assert res.exit_code == 0
+    catalogo = json.loads(res.stdout)
+    assert catalogo["schema_version"] == "1.0.0"
+    assert catalogo["catalogo_version"] == "2.0.0"
+    assert "mapeo_satelites" in catalogo
+    assert catalogo["total_reglas"] >= 170
+
+    out_json = tmp_path / "catalogo.json"
+    res_file = runner.invoke(app, ["export-rules", "-o", str(out_json)])
+    assert res_file.exit_code == 0
+    assert json.loads(out_json.read_text(encoding="utf-8"))["schema_version"] == "1.0.0"
+
+    raiz = Path(__file__).resolve().parents[1]
+    pkg = json.loads((raiz / "vscode-gaff" / "package.json").read_text(encoding="utf-8"))
+    assert pkg["name"] == "gaff-linter"
+    ext_js = (raiz / "vscode-gaff" / "extension.js").read_text(encoding="utf-8")
+    assert "lsp-quickfix" in ext_js

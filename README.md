@@ -170,7 +170,7 @@ enabled_rules: [0x3020h]
 | `gaff format` | Formatea código C/H aplicando las convenciones canónicas de la cátedra. |
 | `gaff install-hook` | Instala un hook pre-commit de git para verificar estilo con GAFF antes de commitear. |
 | `gaff doctor` | Verifica dependencias externas de GAFF (clang-format, git, gcc). |
-| `gaff export-rules` | Exporta el manual y catálogo oficial de reglas de estilo en formato Markdown. |
+| `gaff export-rules` | Exporta el manual y catálogo oficial de reglas de estilo en formato Markdown o JSON versionado. |
 | `gaff badge` | Genera un badge SVG con el puntaje y estado de cumplimiento de estilo GAFF (formato Shields.io). |
 | `gaff diff` | Audita únicamente las líneas añadidas o modificadas según git diff. |
 | `gaff lsp-quickfix` | Genera acciones rápidas CodeAction compatibles con el protocolo LSP para editores de texto. |
@@ -179,7 +179,7 @@ Ayuda de cada comando: `gaff <comando> -h`.
 
 ### Salida JSON
 
-Con `--json`, estos comandos emiten el resultado como JSON por la salida estándar, para usarlo desde scripts, ripley o dredd: `gaff check`, `gaff rules`, `gaff explain-syntax`, `gaff doctor`, `gaff diff`. El de `doctor --json` lleva `schema_version` y `ok`.
+Con `--json`, estos comandos emiten el resultado como JSON por la salida estándar, para usarlo desde scripts, ripley o dredd: `gaff check`, `gaff rules`, `gaff explain-syntax`, `gaff doctor`, `gaff export-rules`, `gaff diff`. El de `doctor --json` lleva `schema_version` y `ok`.
 
 ### Códigos de salida
 

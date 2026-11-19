@@ -546,17 +546,22 @@ def doctor_cmd(
 
 @app.command("export-rules")
 def export_rules_cmd(
-    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Ruta de destino del archivo Markdown."),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Ruta de destino del archivo Markdown o JSON."),
+    json_output: bool = typer.Option(False, "--json", "-j", help="Exportar el catálogo en formato JSON versionado."),
 ) -> None:
-    """Exporta el manual y catálogo oficial de reglas de estilo en formato Markdown."""
-    from gaff.core.exporter import generar_guia_estilo_markdown
-    md_text = generar_guia_estilo_markdown()
+    """Exporta el manual y catálogo oficial de reglas de estilo en formato Markdown o JSON versionado."""
+    if json_output or (output is not None and output.suffix.lower() == ".json"):
+        from gaff.core.rules import exportar_catalogo_dict
+        contenido = json.dumps(exportar_catalogo_dict(), indent=2, ensure_ascii=False)
+    else:
+        from gaff.core.exporter import generar_guia_estilo_markdown
+        contenido = generar_guia_estilo_markdown()
     if output:
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(md_text, encoding="utf-8")
+        output.write_text(contenido, encoding="utf-8")
         console.print(f"[bold green]✓ Guía de estilo exportada exitosamente en:[/bold green] [cyan]{output}[/cyan]")
     else:
-        print(md_text)
+        print(contenido)
 
 
 @app.command("badge")

@@ -14,7 +14,7 @@ from gaff.api import (
     obtener_severidad,
 )
 
-__version__ = "0.2.0"
+__version__ = "2027-A.0"
 
 __all__ = [
     "__version__",
